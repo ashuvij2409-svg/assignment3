@@ -1,0 +1,269 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef5fc;
+    color: #b80000;
+    font-family: "Times New Roman", serif;
+}
+
+.cashier-layout {
+    display: grid;
+    grid-template-columns: 30% 40% 30%;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.column {
+    min-width: 0;
+    background: #ffffff;
+    border-right: 2px solid #ffffff;
+}
+
+.column:last-child {
+    border-right: none;
+}
+
+.column h1 {
+    height: 74px;
+    margin: 0;
+    background: #e54a4ae8;
+    color: white;
+    text-align: center;
+    font-size: 36px;
+    line-height: 74px;
+    border-bottom: 2px solid white;
+}
+
+.section-content {
+    padding: 12px 20px;
+    font-size: 16px;
+}
+
+.section-content p {
+    margin: 2px 8px 14px;
+}
+
+input, select {
+    height: 36px;
+    padding: 5px 7px;
+    border: 1px solid #9bb9d8;
+    border-radius: 4px;
+    background: white;
+    color: #870000;
+    font-size: 13px;
+}
+
+button {
+    height: 36px;
+    padding: 0 14px;
+    background: #d9eaff;
+    border: 1px solid #690000;
+    border-radius: 4px;
+    color: #d20000;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b9d9f8;
+}
+
+.add-product-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin: 0 2px 55px 0;
+}
+
+.add-product-row input {
+    width: 155px;
+}
+
+.add-product-row button {
+    width: 112px;
+}
+
+.price-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 0.9fr;
+    gap: 5px;
+}
+
+.message {
+    min-height: 16px;
+    color: #b45309;
+    font-size: 12px;
+}
+
+.checkout-content {
+    position: relative;
+    min-height: calc(100vh - 74px);
+    padding: 48px 28px 30px;
+}
+
+.new-transaction {
+    display: block;
+    width: 200px;
+    margin: 0 auto 55px;
+}
+
+.checkout-instructions {
+    margin: 0 0 14px !important;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) auto 52px minmax(105px, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+
+.checkout-row select {
+    width: 100%;
+}
+
+.checkout-row input {
+    width: 52px;
+}
+
+.checkout-row button {
+    width: 100%;
+}
+
+.number-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 54px);
+    gap: 5px 7px;
+    justify-content: center;
+    margin: 42px auto 0;
+}
+
+.number-pad button {
+    height: 36px;
+    padding: 0;
+    background: #c5def7;
+    font-size: 14px;
+}
+
+.number-pad button:hover {
+    background: #8fc1f0;
+}
+
+.pay-button {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    width: 150px;
+    background: #ad0000;
+    color: white;
+}
+
+.pay-button:hover {
+    background: #ef3d3d;
+}
+
+.receipt-column .section-content {
+    padding: 48px 20px 20px;
+}
+
+.receipt {
+    background: white;
+    border: 1px solid #7f9db9;
+    padding: 0;
+    font-size: 16px;
+}
+
+.receipt-heading {
+    font-weight: bold;
+    padding: 2px 3px;
+    line-height: 1.2;
+    background: #eaf4ff;
+}
+
+.receipt table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.receipt th,
+.receipt td {
+    border: 1px solid #9bb9d8;
+    padding: 2px 3px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.receipt th {
+    background: #dcecff;
+}
+
+.receipt .receipt-summary {
+    border-top: 1px solid #9bb9d8;
+    padding: 3px;
+    background: #f4f9ff;
+}
+
+.receipt .empty {
+    padding: 12px;
+    text-align: center;
+    color: #64748b;
+}
+
+@media (max-width: 800px) {
+    .cashier-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .column {
+        border-right: none;
+        border-bottom: 3px solid white;
+        min-height: 360px;
+    }
+
+    .column h1 {
+        height: 58px;
+        line-height: 58px;
+        font-size: 30px;
+    }
+
+    .checkout-content {
+        min-height: 440px;
+    }
+
+    .receipt-column .section-content {
+        padding-top: 25px;
+    }
+}
+
+@media (max-width: 430px) {
+    .section-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .checkout-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .checkout-row {
+        grid-template-columns: 1fr auto 48px;
+    }
+
+    .checkout-row button {
+        grid-column: 1 / -1;
+    }
+
+    .price-row {
+        grid-template-columns: 1fr;
+    }
+
+    .add-product-row {
+        justify-content: flex-start;
+    }
+}
